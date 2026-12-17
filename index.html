@@ -1,0 +1,7 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>KEY114 TEST</title></head><body><p id="status">KEY114 테스트 앱 연결 중…</p><script>
+'use strict';
+const base='https://script.google.com/macros/s/AKfycbwTE_C4zF7lBPL4fRO1VmxBGMtfCtmQutck3CjWBOZN0Eerwojm9OcUSXWfSY6oZxRI/exec';
+const input=new URLSearchParams(location.search), out=new URLSearchParams();
+const keys=['d','j','r'].filter(k=>input.has(k));
+if(keys.length===1 && /^[A-Za-z0-9]{1,64}$/.test(input.get(keys[0]))){out.set(keys[0],input.get(keys[0]));for(const k of ['p','install','app'])if(input.get(k)==='1')out.set(k,'1');if(/^[A-Za-z0-9_-]{1,64}$/.test(input.get('n')||''))out.set('n',input.get('n'));location.replace(base+'?'+out.toString());}else{document.getElementById('status').textContent='KEY114 테스트 전용 연결 페이지입니다. 기사 또는 콜 링크로 접속하세요.';}
+</script></body></html>
